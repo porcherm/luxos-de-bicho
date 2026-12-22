@@ -1137,3 +1137,10 @@ footer .btn.btn-secondary:hover {
     margin-block: 10px;
   }
 }
+
+/* Polimento: rótulos pequenos em caixa normal, sem tracking largo (legibilidade) */
+.clinic .eyebrow, .clinic .tag, .clinic .offer-card .tag, .clinic .btn, .clinic nav a, .clinic summary, .clinic .offer-actions, .clinic .steps li::before {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.clinic .tag, .clinic .offer-card .tag, .clinic .eyebrow { font-size: 0.8125rem; }
