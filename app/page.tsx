@@ -1,0 +1,58 @@
+import { business } from "../config/business";
+import { seo } from "../lib/seo";
+import {
+  HeroCopy,
+  Photo,
+  OfferGrid,
+  Steps,
+  FAQ,
+  ContactPanel,
+} from "../components/Common";
+import Link from "next/link";
+
+export const metadata = seo(
+  "/",
+  business.label + " em Cachoeirinha",
+  business.subtitle,
+);
+
+export default function Home() {
+  return (
+    <>
+      <section className="hero clinic-hero">
+        <div className="wrap hero-inner">
+          <HeroCopy eyebrow="Veterinária · Estética · Loja" />
+          <Photo />
+        </div>
+      </section>
+      <OfferGrid title="Como podemos direcionar seu atendimento?" />
+      <section className="section clinic-note">
+        <div className="wrap split-story">
+          <div>
+            <h2>Atendimento com informação clara.</h2>
+            <p>{business.intro}</p>
+            <p>
+              Selecione a área de atendimento e confirme os detalhes com a
+              equipe. Este site não realiza diagnóstico, consulta médica ou
+              agendamento automático.
+            </p>
+            <Link href="/contato" className="btn">
+              Ver canais de atendimento
+            </Link>
+          </div>
+          <div className="clinical-list">
+            {business.features.map(([title, desc]) => (
+              <div key={title}>
+                <h3>{title}</h3>
+                <p>{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Steps title="Organize sua visita" />
+      <FAQ />
+      <ContactPanel />
+    </>
+  );
+}
