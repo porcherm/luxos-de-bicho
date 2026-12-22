@@ -770,54 +770,370 @@ select {
   }
 }
 
-:root {
-  --primary: #524a92;
-  --dark: #38336b;
-  --background: #f7f7fd;
-  --ink: #252347;
-  --surface: #eae9fa;
-  --muted: #575671;
-  --button-text: #fff;
+/* Blocos auxiliares de estrutura (cada tema os personaliza abaixo) */
+.info-stack,
+.pickup-flow,
+.clinical-list {
+  display: grid;
+  gap: 1rem;
+}
+.info-stack > div,
+.pickup-flow > div,
+.clinical-list > div {
+  padding: 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
+  border-radius: var(--card-radius, 14px);
+  background: var(--card-bg, var(--background));
+}
+.info-stack p,
+.pickup-flow p,
+.clinical-list p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+.editorial {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 1.7rem;
+}
+.editorial .section-heading {
+  margin: 0;
+}
+.editorial p {
+  max-width: 65ch;
+}
+@media (max-width: 700px) {
+  .editorial {
+    grid-template-columns: 1fr;
+  }
 }
 
+footer .btn.btn-secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  box-shadow: none;
+}
+footer .btn.btn-secondary:hover {
+  background: transparent;
+  color: inherit;
+  transform: none;
+  text-decoration: underline;
+}
+
+/* Menu do celular: abre com mola a partir do botão e os links entram em cascata;
+   o link atual vira uma pílula (mesmo recurso de "rótulo que se expande" do app de orçamentos). */
+@media (max-width: 700px) {
+  nav {
+    --mola: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transform-origin: top right;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease-in,
+      visibility 0s;
+  }
+  nav.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.45s var(--mola),
+      visibility 0s;
+  }
+  nav a {
+    border-bottom: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      background-color 0.25s ease;
+  }
+  nav.open a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease calc(var(--i, 0) * 55ms + 80ms),
+      transform 0.45s var(--mola) calc(var(--i, 0) * 55ms + 80ms),
+      background-color 0.25s ease;
+  }
+  nav a:nth-child(2) { --i: 1; }
+  nav a:nth-child(3) { --i: 2; }
+  nav a:nth-child(4) { --i: 3; }
+  nav a:nth-child(5) { --i: 4; }
+  nav a:nth-child(6) { --i: 5; }
+  nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  nav a:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  nav,
+  nav.open,
+  nav a,
+  nav.open a {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Luxos de Bicho — veterinária e pet shop: índigo, prata e Bodoni.
+   Assinatura: linha de pulso (ECG) sob os títulos e cruz fina nos cartões. */
+:root {
+  --primary: #2a2f78;
+  --dark: #151a45;
+  --background: #f6f7fc;
+  --ink: #1b1f4a;
+  --surface: #e6e8f5;
+  --muted: #4a4f78;
+  --button-text: #fff;
+  --prata: #aab1cc;
+}
 .clinic {
-  --button-radius: 9px;
-  --image-radius: 34px 8px 34px 8px;
-  --card-radius: 12px;
+  --button-radius: 2px;
+  --image-radius: 999px;
+  --card-radius: 2px;
+  --icon-radius: 50%;
+  --footer-bg: #151a45;
   --card-bg: #fff;
+  --pulse: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 28' fill='none' stroke='%232a2f78' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 14H62L70 4L80 24L88 14H104L110 2L120 26L127 14H200'/%3E%3C/svg%3E");
 }
-.clinic-hero {
-  background: #eeedf9;
+.clinic h1,
+.clinic h2,
+.clinic h3,
+.clinic .brand strong {
+  font-family: var(--serif), "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
-.clinic-hero h1 {
-  font-size: clamp(2.8rem, 5.6vw, 5.4rem);
+.clinic h1 {
+  font-size: clamp(2.9rem, 5.8vw, 5.2rem);
+  line-height: 1.02;
   max-width: 13ch;
 }
-.clinic-hero .photo {
-  outline: 9px solid #fff;
+.clinic h2 {
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
 }
-.clinic .offer-card {
-  border-top: 5px solid var(--primary);
+.clinic h3 {
+  font-size: 1.4rem;
 }
-.clinic-note {
+.clinic .eyebrow,
+.clinic nav a,
+.clinic .btn {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+.clinic .eyebrow {
+  color: var(--primary);
+}
+.clinic .btn-secondary {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.clinic .btn-secondary:hover {
+  background: var(--primary);
+  color: #fff;
+}
+.clinic .demo-notice {
+  background: #0d1130;
+}
+.clinic header {
   background: #fff;
+  border-bottom: 1px solid var(--prata);
 }
-.clinical-list {
+.clinic .brand-mark {
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-weight: 500;
+}
+.clinic nav a[aria-current="page"],
+.clinic nav a:hover {
+  border-color: var(--primary);
+}
+
+/* Hero: foto em cápsula vertical com anel fino */
+.clinic-hero {
+  background: var(--background);
+}
+.clinic-hero .hero-inner {
+  grid-template-columns: 1.15fr 0.85fr;
+}
+.clinic-hero .photo {
+  width: min(100%, 380px);
+  justify-self: center;
+  border-radius: 999px;
+  outline: 1px solid var(--primary);
+  outline-offset: 12px;
+}
+.clinic-hero .photo img {
+  aspect-ratio: 3 / 4.4;
+  object-position: 50% 30%;
+}
+.clinic-hero .photo figcaption {
+  bottom: 7%;
+  left: 14%;
+  right: 14%;
+  border-radius: 999px;
+}
+.clinic-hero .hero-description {
+  color: var(--ink);
+}
+
+/* Linha de pulso sob os títulos */
+.clinic .section-heading h2::after,
+.clinic .split-story h2::after,
+.clinic .contact-grid h2::after {
+  content: "";
+  display: block;
+  width: 168px;
+  height: 24px;
+  margin-top: 1rem;
+  background: var(--pulse) left center / contain no-repeat;
+}
+
+/* Cartões de atendimento com cruz fina */
+.clinic .offer-card {
+  position: relative;
+  border: 1px solid var(--prata);
+  padding: 2rem 1.6rem 1.6rem;
+  transition: border-color 0.2s;
+}
+.clinic .offer-card:hover {
+  border-color: var(--primary);
+}
+.clinic .offer-card::after {
+  content: "+";
+  position: absolute;
+  top: 0.7rem;
+  right: 1.1rem;
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--prata);
+}
+.clinic .offer-icon {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+.clinic .offer-card .tag {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Nota clínica e lista */
+.clinic-note {
   background: var(--surface);
-  padding: 2rem;
-  display: grid;
-  gap: 1.6rem;
-  border-radius: 20px;
+  border-block: 1px solid var(--prata);
 }
-.clinical-list div {
-  border-bottom: 1px solid #b9b5d9;
-  padding-bottom: 1rem;
+.clinic .clinical-list {
+  gap: 0;
 }
-.clinical-list div:last-child {
+.clinic .clinical-list > div {
   border: 0;
-  padding-bottom: 0;
+  border-left: 1px solid var(--primary);
+  border-radius: 0;
+  background: transparent;
+  padding: 0.4rem 0 1.4rem 1.6rem;
+  position: relative;
 }
-.clinical-list p {
-  color: var(--muted);
-  margin-top: 0.5rem;
+.clinic .clinical-list > div::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 0.8rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* Passos */
+.clinic .process {
+  background: var(--background);
+}
+.clinic .steps {
+  counter-reset: passo;
+}
+.clinic .steps li {
+  counter-increment: passo;
+  border-top: 1px solid var(--primary);
+  padding-top: 1.2rem;
+}
+.clinic .steps .step-icon {
+  display: none;
+}
+.clinic .steps li::before {
+  content: counter(passo, decimal-leading-zero);
+  display: block;
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+}
+
+.clinic .contact-panel {
+  background: #151a45;
+  --ink: #f6f7fc;
+  --muted: #c9cde6;
+  --primary: #f6f7fc;
+  --button-text: #151a45;
+  color: #f6f7fc;
+}
+.clinic .contact-panel .btn-secondary {
+  color: #f6f7fc;
+  border-color: #f6f7fc;
+}
+.clinic .contact-panel .btn-secondary:hover {
+  background: #f6f7fc;
+  color: #151a45;
+}
+.clinic .contact-panel .location {
+  border-left-color: rgba(246, 247, 252, 0.3);
+}
+.clinic .contact-panel h2::after {
+  filter: invert(1) brightness(2);
+}
+.clinic summary {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+.clinic details {
+  border-bottom-color: var(--prata);
+}
+.clinic .float {
+  border-radius: 50%;
+}
+
+@media (max-width: 700px) {
+  .clinic h1 {
+    font-size: clamp(2.6rem, 11vw, 3.6rem);
+  }
+  .clinic-hero .photo {
+    width: min(78%, 300px);
+    outline-offset: 8px;
+    margin-block: 10px;
+  }
 }
