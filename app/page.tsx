@@ -26,6 +26,23 @@ export default function Home() {
         </div>
       </section>
       <OfferGrid title="Como podemos direcionar seu atendimento?" />
+      <section className="section clinic-care-path">
+        <div className="wrap split-story">
+          <div>
+            <p className="eyebrow">Cuidado completo</p>
+            <h2>Uma conversa clara para cada necessidade.</h2>
+            <p>
+              Escolha entre veterinária, estética e loja. A equipe orienta os
+              próximos passos e confirma as condições do atendimento.
+            </p>
+          </div>
+          <div className="info-stack">
+            <div><h3>Saúde</h3><p>Consulte a modalidade veterinária disponível.</p></div>
+            <div><h3>Bem-estar</h3><p>Veja os cuidados de estética animal.</p></div>
+            <div><h3>Conveniência</h3><p>Consulte os produtos e opções da loja.</p></div>
+          </div>
+        </div>
+      </section>
       <section className="section clinic-note">
         <div className="wrap split-story">
           <div>
