@@ -1169,3 +1169,44 @@ figcaption {
   letter-spacing: 0.01em;
 }
 .clinic .tag, .clinic .offer-card .tag, .clinic .eyebrow { font-size: 0.8125rem; }
+
+/* cintilação suave */
+.theme-icon {
+  flex: none;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes theme-gesture {
+    32% { transform: scale(.8) rotate(-10deg); }
+    66% { transform: scale(1.14); }
+  }
+
+  @keyframes answer-in {
+    from { opacity: .65; transform: translateY(-4px); }
+  }
+
+  .hero .btn:is(:focus-visible, :active) .theme-icon,
+  .offer-card:is(:focus-within, :active) .offer-icon svg {
+    animation: theme-gesture 480ms ease-in-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero .btn:hover .theme-icon,
+    .offer-card:hover .offer-icon svg {
+      animation: theme-gesture 480ms ease-in-out;
+    }
+  }
+
+  .btn:active {
+    transform: scale(.97);
+  }
+
+  details[open] > p {
+    animation: answer-in 180ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover { transform: none; }
+}

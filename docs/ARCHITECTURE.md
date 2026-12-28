@@ -29,3 +29,7 @@ Tema exclusivo **clinic**. Direção artística proposta: cor principal #524a92,
 ## Limites
 
 Sem integração de agenda, pagamento, e-commerce, analytics, login ou backend. Não é uma página já aprovada pela marca. A ausência de site próprio é indício de oportunidade, não prova absoluta.
+
+## Interações visuais
+
+HeroCopy usa Sparkles do Lucide (cintilação suave). Em app/globals.css, os estados de foco, toque e mouse acionam os gestos. A FAQ usa details nativo. Os efeitos só rodam com prefers-reduced-motion: no-preference.
